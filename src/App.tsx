@@ -34,12 +34,12 @@ export default function App() {
     {
       title: "DevOps & Infrastructure",
       icon: <Cloud className="w-5 h-5" />,
-      skills: ["Docker", "CI/CD Pipelines", "Git", "Linux", "GitHub Actions"]
+      skills: ["Docker", "CI/CD Pipelines", "Git", "Linux", "Proxmox", "Ansible", "Kubernetes", "Jenkins"]
     },
     {
-      title: "Cloud Platforms",
+      title: "Cloud & Observability",
       icon: <Database className="w-5 h-5" />,
-      skills: ["AWS", "Microsoft Azure", "Cloud Integration"]
+      skills: ["AWS", "Cloud Integration", "ELK Stack", "Prometheus", "Grafana"]
     },
     {
       title: "Programming & Tools",
@@ -66,6 +66,17 @@ export default function App() {
   ];
 
   const experience = [
+    {
+      title: "Junior DevOps Engineer",
+      company: "ShootUp",
+      period: "Sep 2025 – Present",
+      description: [
+        "Implementing modern DevOps practices and automation workflows",
+        "Managing cloud infrastructure and deployment pipelines",
+        "Collaborating with development teams to optimize release cycles"
+      ],
+      color: "from-green-500/10 to-emerald-500/10"
+    },
     {
       title: "SDE Intern",
       company: "Klenty Inc., Chennai",
