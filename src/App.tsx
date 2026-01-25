@@ -1,10 +1,39 @@
+import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Github, Linkedin, Mail, Phone, MapPin, ExternalLink, Award, Calendar, Code, Cloud, Database, Cpu } from 'lucide-react';
 import { Button } from './components/ui/button';
 import { Card } from './components/ui/card';
 import { Badge } from './components/ui/badge';
+import { Navbar } from './components/Navbar';
 
 export default function App() {
+  const [text, setText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [loopNum, setLoopNum] = useState(0);
+  const [typingSpeed, setTypingSpeed] = useState(150);
+
+  const roles = ["DevOps Engineer", "Open Source Enthusiast", "Automation Dev"];
+
+  useEffect(() => {
+    const handleType = () => {
+      const i = loopNum % roles.length;
+      const fullText = roles[i];
+
+      setText(isDeleting ? fullText.substring(0, text.length - 1) : fullText.substring(0, text.length + 1));
+
+      setTypingSpeed(isDeleting ? 30 : 150);
+
+      if (!isDeleting && text === fullText) {
+        setTimeout(() => setIsDeleting(true), 2000);
+      } else if (isDeleting && text === '') {
+        setIsDeleting(false);
+        setLoopNum(loopNum + 1);
+      }
+    };
+
+    const timer = setTimeout(handleType, typingSpeed);
+    return () => clearTimeout(timer);
+  }, [text, isDeleting, loopNum, typingSpeed]);
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -101,13 +130,15 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-teal-900 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-teal-900 relative overflow-hidden font-sans">
+      <Navbar />
       {/* Neon gradient overlay */}
       <div className="absolute inset-0 bg-gradient-to-tr from-cyan-500/10 via-blue-500/5 to-teal-500/10 pointer-events-none" />
 
       {/* Hero Section */}
-      <motion.section 
-        className="relative py-32 px-6 max-w-5xl mx-auto"
+      <motion.section
+        id="about"
+        className="relative py-32 px-6 max-w-5xl mx-auto pt-40"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -119,31 +150,32 @@ export default function App() {
             transition={{ type: "spring", stiffness: 300 }}
           >
             <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-transparent to-primary/10 blur-3xl" />
-            <motion.h1 
-              className="relative text-5xl md:text-7xl tracking-tight bg-gradient-to-r from-cyan-300 via-blue-300 to-teal-300 bg-clip-text text-transparent"
+            <motion.h1
+              className="relative text-5xl md:text-7xl tracking-tight bg-gradient-to-r from-cyan-300 via-blue-300 to-teal-300 bg-clip-text text-transparent font-heading font-bold"
               variants={itemVariants}
             >
               Ranjith Kumar G
             </motion.h1>
           </motion.div>
-          
-          <motion.div 
+
+          <motion.div
             className="space-y-4"
             variants={itemVariants}
           >
-            <p className="text-2xl md:text-3xl text-cyan-100">
-              ECE Graduate — DevOps Engineer
+            <p className="text-2xl md:text-3xl text-cyan-100 h-8">
+              ECE Graduate — <span className="text-cyan-400 font-semibold">{text}</span>
+              <span className="animate-pulse">|</span>
             </p>
             <p className="text-lg text-blue-200 max-w-2xl mx-auto leading-relaxed">
               Building scalable infrastructure and automation solutions with a passion for cloud technologies
             </p>
           </motion.div>
-          
-          <motion.div 
+
+          <motion.div
             className="flex flex-wrap justify-center gap-4 pt-8"
             variants={itemVariants}
           >
-            <Button 
+            <Button
               size="lg"
               className="group bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white shadow-lg hover:shadow-cyan-500/25 hover:shadow-xl transition-all duration-300"
               asChild
@@ -153,8 +185,8 @@ export default function App() {
                 Connect on LinkedIn
               </a>
             </Button>
-            <Button 
-              variant="outline" 
+            <Button
+              variant="outline"
               size="lg"
               className="group border-2 border-cyan-400 text-cyan-300 hover:bg-cyan-400 hover:text-slate-900 transition-all duration-300 shadow-lg hover:shadow-cyan-400/25 hover:shadow-xl"
               asChild
@@ -169,32 +201,32 @@ export default function App() {
       </motion.section>
 
       {/* Contact Info */}
-      <motion.section 
+      <motion.section
         className="py-8 px-6 max-w-5xl mx-auto"
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
       >
-        <motion.div 
+        <motion.div
           className="flex flex-wrap justify-center gap-8 text-blue-200"
           variants={itemVariants}
         >
-          <motion.div 
+          <motion.div
             className="flex items-center gap-3 p-3 rounded-lg bg-slate-800/70 backdrop-blur-sm border border-cyan-500/30 hover:bg-slate-700/80 hover:border-cyan-400/50 transition-colors duration-200"
             whileHover={{ scale: 1.05 }}
           >
             <Mail className="w-5 h-5 text-cyan-400" />
             <span className="text-cyan-100">granjithkumar2004@gmail.com</span>
           </motion.div>
-          <motion.div 
+          <motion.div
             className="flex items-center gap-3 p-3 rounded-lg bg-slate-800/70 backdrop-blur-sm border border-cyan-500/30 hover:bg-slate-700/80 hover:border-cyan-400/50 transition-colors duration-200"
             whileHover={{ scale: 1.05 }}
           >
             <Phone className="w-5 h-5 text-cyan-400" />
             <span className="text-cyan-100">+91 93420 27381</span>
           </motion.div>
-          <motion.div 
+          <motion.div
             className="flex items-center gap-3 p-3 rounded-lg bg-slate-800/70 backdrop-blur-sm border border-cyan-500/30 hover:bg-slate-700/80 hover:border-cyan-400/50 transition-colors duration-200"
             whileHover={{ scale: 1.05 }}
           >
@@ -205,7 +237,7 @@ export default function App() {
       </motion.section>
 
       {/* Professional Summary */}
-      <motion.section 
+      <motion.section
         className="py-20 px-6 max-w-5xl mx-auto"
         variants={containerVariants}
         initial="hidden"
@@ -213,7 +245,7 @@ export default function App() {
         viewport={{ once: true, margin: "-100px" }}
       >
         <motion.div variants={itemVariants}>
-          <h2 className="text-4xl mb-12 text-center bg-gradient-to-r from-cyan-300 to-teal-300 bg-clip-text text-transparent">About Me</h2>
+          <h2 className="text-4xl mb-12 text-center bg-gradient-to-r from-cyan-300 to-teal-300 bg-clip-text text-transparent font-heading font-bold">About Me</h2>
           <motion.div
             className="relative"
             whileHover={{ scale: 1.01 }}
@@ -222,10 +254,10 @@ export default function App() {
             <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 via-transparent to-teal-500/10 rounded-2xl blur-xl" />
             <Card className="relative p-10 bg-slate-800/70 backdrop-blur-sm border-2 border-cyan-500/30 hover:border-cyan-400/50 transition-all duration-500 shadow-2xl shadow-cyan-500/10">
               <p className="text-xl leading-relaxed text-blue-100 text-center max-w-4xl mx-auto">
-                Electronics and Communication Engineering (ECE) graduate with a growing expertise in <span className="text-cyan-300 font-medium">DevOps practices</span>, 
-                cloud infrastructure, and automation workflows, backed by a solid programming foundation in <span className="text-cyan-300 font-medium">Python and Linux systems</span>. 
-                Hands-on experience with containerization, CI/CD pipelines, and cloud services through academic projects and internships. 
-                Skilled in version control, scripting, and collaborative development environments. Enthusiastic about building, deploying, 
+                Electronics and Communication Engineering (ECE) graduate with a growing expertise in <span className="text-cyan-300 font-medium">DevOps practices</span>,
+                cloud infrastructure, and automation workflows, backed by a solid programming foundation in <span className="text-cyan-300 font-medium">Python and Linux systems</span>.
+                Hands-on experience with containerization, CI/CD pipelines, and cloud services through academic projects and internships.
+                Skilled in version control, scripting, and collaborative development environments. Enthusiastic about building, deploying,
                 and maintaining <span className="text-cyan-300 font-medium">scalable platforms</span> that integrate seamlessly with production environments.
               </p>
             </Card>
@@ -234,7 +266,8 @@ export default function App() {
       </motion.section>
 
       {/* Skills */}
-      <motion.section 
+      <motion.section
+        id="skills"
         className="py-20 px-6 max-w-5xl mx-auto"
         variants={containerVariants}
         initial="hidden"
@@ -242,7 +275,7 @@ export default function App() {
         viewport={{ once: true, margin: "-100px" }}
       >
         <motion.div variants={itemVariants}>
-          <h2 className="text-4xl mb-12 text-center bg-gradient-to-r from-cyan-300 to-teal-300 bg-clip-text text-transparent">Technical Skills</h2>
+          <h2 className="text-4xl mb-12 text-center bg-gradient-to-r from-cyan-300 to-teal-300 bg-clip-text text-transparent font-heading font-bold">Technical Skills</h2>
           <div className="grid md:grid-cols-3 gap-8">
             {skillCategories.map((category, index) => (
               <motion.div
@@ -265,8 +298,8 @@ export default function App() {
                         whileHover={{ scale: 1.05 }}
                         transition={{ type: "spring", stiffness: 400 }}
                       >
-                        <Badge 
-                          variant="secondary" 
+                        <Badge
+                          variant="secondary"
                           className="px-3 py-1.5 bg-gradient-to-r from-slate-700 to-slate-600 text-cyan-200 hover:from-cyan-600 hover:to-blue-600 hover:text-white transition-all duration-200"
                         >
                           {skill}
@@ -282,7 +315,8 @@ export default function App() {
       </motion.section>
 
       {/* Experience */}
-      <motion.section 
+      <motion.section
+        id="experience"
         className="py-20 px-6 max-w-5xl mx-auto"
         variants={containerVariants}
         initial="hidden"
@@ -290,11 +324,11 @@ export default function App() {
         viewport={{ once: true, margin: "-100px" }}
       >
         <motion.div variants={itemVariants}>
-          <h2 className="text-4xl mb-12 text-center bg-gradient-to-r from-cyan-300 to-teal-300 bg-clip-text text-transparent">Experience</h2>
+          <h2 className="text-4xl mb-12 text-center bg-gradient-to-r from-cyan-300 to-teal-300 bg-clip-text text-transparent font-heading font-bold">Experience</h2>
           <div className="space-y-8">
             {experience.map((exp, index) => (
-              <motion.div 
-                key={index} 
+              <motion.div
+                key={index}
                 variants={itemVariants}
                 whileHover={{ scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 300 }}
@@ -312,8 +346,8 @@ export default function App() {
                   </div>
                   <ul className="space-y-3">
                     {exp.description.map((item, i) => (
-                      <motion.li 
-                        key={i} 
+                      <motion.li
+                        key={i}
                         className="text-blue-200 flex items-start gap-3 text-lg"
                         initial={{ opacity: 0, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
@@ -332,7 +366,8 @@ export default function App() {
       </motion.section>
 
       {/* Projects */}
-      <motion.section 
+      <motion.section
+        id="projects"
         className="py-20 px-6 max-w-5xl mx-auto"
         variants={containerVariants}
         initial="hidden"
@@ -340,7 +375,7 @@ export default function App() {
         viewport={{ once: true, margin: "-100px" }}
       >
         <motion.div variants={itemVariants}>
-          <h2 className="text-4xl mb-12 text-center bg-gradient-to-r from-cyan-300 to-teal-300 bg-clip-text text-transparent">Featured Projects</h2>
+          <h2 className="text-4xl mb-12 text-center bg-gradient-to-r from-cyan-300 to-teal-300 bg-clip-text text-transparent font-heading font-bold">Featured Projects</h2>
           <div className="grid lg:grid-cols-2 gap-8">
             {projects.map((project, index) => (
               <motion.div
@@ -385,7 +420,7 @@ export default function App() {
       </motion.section>
 
       {/* Education & Awards */}
-      <motion.section 
+      <motion.section
         className="py-20 px-6 max-w-5xl mx-auto"
         variants={containerVariants}
         initial="hidden"
@@ -393,7 +428,7 @@ export default function App() {
         viewport={{ once: true, margin: "-100px" }}
       >
         <motion.div variants={itemVariants}>
-          <h2 className="text-4xl mb-12 text-center bg-gradient-to-r from-cyan-300 to-teal-300 bg-clip-text text-transparent">Education & Achievements</h2>
+          <h2 className="text-4xl mb-12 text-center bg-gradient-to-r from-cyan-300 to-teal-300 bg-clip-text text-transparent font-heading font-bold">Education & Achievements</h2>
           <div className="grid lg:grid-cols-2 gap-8">
             <motion.div
               variants={itemVariants}
@@ -422,7 +457,7 @@ export default function App() {
                 </div>
               </Card>
             </motion.div>
-            
+
             <motion.div
               variants={itemVariants}
               whileHover={{ scale: 1.02 }}
@@ -436,14 +471,14 @@ export default function App() {
                   <h3 className="text-2xl text-cyan-100">Awards & Certifications</h3>
                 </div>
                 <div className="space-y-4">
-                  <motion.div 
+                  <motion.div
                     className="flex items-center gap-3 p-3 bg-slate-700/50 rounded-lg"
                     whileHover={{ x: 5 }}
                   >
                     <Award className="w-5 h-5 text-yellow-400" />
                     <span className="text-cyan-200">3rd Place – IEEE SETC 2024</span>
                   </motion.div>
-                  <motion.div 
+                  <motion.div
                     className="flex items-center gap-3 p-3 bg-slate-700/50 rounded-lg"
                     whileHover={{ x: 5 }}
                   >
@@ -471,23 +506,23 @@ export default function App() {
       </motion.section>
 
       {/* Footer */}
-      <motion.footer 
+      <motion.footer
         className="py-16 px-6 max-w-5xl mx-auto text-center"
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
       >
-        <motion.div 
+        <motion.div
           className="bg-slate-800/70 backdrop-blur-sm border-2 border-cyan-500/30 rounded-2xl p-8"
           variants={itemVariants}
         >
-          <motion.div 
+          <motion.div
             className="flex justify-center gap-4 mb-6"
             variants={itemVariants}
           >
-            <Button 
-              variant="ghost" 
+            <Button
+              variant="ghost"
               size="lg"
               className="text-cyan-300 hover:scale-110 hover:bg-cyan-500/20 hover:text-cyan-200 transition-all duration-200"
               asChild
@@ -496,8 +531,8 @@ export default function App() {
                 <Linkedin className="w-6 h-6" />
               </a>
             </Button>
-            <Button 
-              variant="ghost" 
+            <Button
+              variant="ghost"
               size="lg"
               className="text-cyan-300 hover:scale-110 hover:bg-cyan-500/20 hover:text-cyan-200 transition-all duration-200"
               asChild
@@ -506,8 +541,8 @@ export default function App() {
                 <Github className="w-6 h-6" />
               </a>
             </Button>
-            <Button 
-              variant="ghost" 
+            <Button
+              variant="ghost"
               size="lg"
               className="text-cyan-300 hover:scale-110 hover:bg-cyan-500/20 hover:text-cyan-200 transition-all duration-200"
               asChild
@@ -517,7 +552,7 @@ export default function App() {
               </a>
             </Button>
           </motion.div>
-          <motion.p 
+          <motion.p
             className="text-blue-200"
             variants={itemVariants}
           >
